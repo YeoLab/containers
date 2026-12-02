@@ -69,6 +69,11 @@
 
 ### Added
 
+- Added `images/deffit_elife_2017/1.0.0`: the Python 2.7 environment used to
+  re-run the Deffit et al. eLife 2017 notebooks (github.com/byee4/deffit_elife_2017),
+  built from an explicit conda lockfile (python 2.7.18, pandas 0.20.3,
+  gffutils 0.9, pybedtools 0.8.1, samtools 1.6). The lockfile was tested by
+  installing it on TSCC; the build checks imports and the `python2` kernel.
 - Added apeglm 1.24.0 and ashr 2.2-63 (with emdbook, RcppNumerical,
   RcppEigen) to the DESeq2 1.45 image (`images/deseq2/1.45`) for
   `lfcShrink(type = "apeglm")` and `type = "ashr"`. Installed from
