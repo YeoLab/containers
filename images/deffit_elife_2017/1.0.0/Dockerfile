@@ -11,6 +11,14 @@ LABEL software="deffit_elife_2017" \
 # deffit_elife_2017_py27 that re-ran both notebooks (python 2.7.18,
 # pandas 0.20.3, gffutils 0.9, tqdm 4.19.9, ipywidgets 7.6.3, pybedtools 0.8.1,
 # samtools 1.6). Explicit URLs skip solving, so the image matches that env.
+# matplotlib 2.2.3 defaults to the TkAgg backend, and the env's Tk links the
+# system libX11 (not in the lockfile).
+USER root
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libx11-6 \
+    && rm -rf /var/lib/apt/lists/*
+USER $MAMBA_USER
+
 COPY --chown=$MAMBA_USER:$MAMBA_USER environment.lock.txt /tmp/environment.lock.txt
 RUN micromamba install -y -n base -f /tmp/environment.lock.txt \
     && micromamba clean --all --yes \
