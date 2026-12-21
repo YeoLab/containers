@@ -130,7 +130,7 @@ nest-asyncio==1.6.0
 networkx==3.3
 npe2==0.7.7
 numba==0.60.0
-numcodecs==0.13.0
+numcodecs==0.15.2
 numpy==1.26.4
 numpydoc==1.8.0
 nvidia-nccl-cu12==2.23.4
