@@ -12,6 +12,8 @@
   (`brianyee/deseq2:1.44`, pinned by digest) and adds apeglm, ashr and
   EnhancedVolcano; the build fails if DESeq2, tximport, apeglm, ashr or
   EnhancedVolcano cannot be loaded.
+- Updated the Bento Tools 2.1.3 image to numcodecs 0.15.2 to remediate
+  GHSA-jqc8-qjfv-5m6r (code execution when reading a malicious Zarr array).
 - Updated the Bento Tools 2.1.3 image to Pillow 13.0.0 to remediate
   CVE-2026-112896 (GHSA-pchr-8j38-3x4p).
 - Updated 15 packages in the Bento Tools 2.1.3 image to clear their
