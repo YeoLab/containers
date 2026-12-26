@@ -12,6 +12,9 @@
   (`brianyee/deseq2:1.44`, pinned by digest) and adds apeglm, ashr and
   EnhancedVolcano; the build fails if DESeq2, tximport, apeglm, ashr or
   EnhancedVolcano cannot be loaded.
+- Pinned opencv-python 4.11.0.86 in the Bento Tools 2.1.3 image; the unpinned
+  install replaced numpy 1.26.4 with 2.4.6, which breaks numba, scipy,
+  scikit-learn and anndata. The build now imports the main packages.
 - Updated the Bento Tools 2.1.3 image to numcodecs 0.15.2 to remediate
   GHSA-jqc8-qjfv-5m6r (code execution when reading a malicious Zarr array).
 - Updated the Bento Tools 2.1.3 image to Pillow 13.0.0 to remediate

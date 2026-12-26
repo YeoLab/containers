@@ -23,5 +23,7 @@ COPY requirements.txt /tmp/requirements.txt
 # Install additional Python packages
 RUN pip install --upgrade pip
 RUN pip install -r /tmp/requirements.txt
-RUN pip install opencv-python
+# Newer opencv-python requires numpy 2, which breaks the pinned packages above
+RUN pip install opencv-python==4.11.0.86
+RUN python -c "import anndata, bento, cv2, decoupler, numba, scipy.stats, sklearn, spatialdata"
 RUN python -m ipykernel install --name bento-2.1.3
